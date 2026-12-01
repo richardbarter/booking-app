@@ -6,7 +6,7 @@ FROM node:26-trixie-slim AS node
 
 # PHP-FPM with the app's extensions and PHP settings. Shared by every PHP stage,
 # so the assets build runs on exactly the same PHP as production.
-FROM php:8.5-fpm-trixie AS base
+FROM php:8.6-fpm-trixie AS base
 
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions pdo_pgsql opcache pcntl bcmath intl gd exif zip
